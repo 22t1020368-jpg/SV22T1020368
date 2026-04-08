@@ -1,0 +1,223 @@
+@model PagedResult<Product>
+@{
+    ViewData["Title"] = "Sản phẩm";
+    var input = ViewBag.SearchInput as ProductSearchInput;
+    var categories = ViewBag.Categories as List<Category> ?? new List<Category>();
+    var returnUrl = Context.Request.Path + Context.Request.QueryString; // 🔥 giữ URL hiện tại
+}
+
+<div class="container py-4 catalog-page">
+    <nav aria-label="breadcrumb">
+        <ol class="breadcrumb">
+            <li class="breadcrumb-item">
+                <a asp-controller="Home" asp-action="Index">Trang chủ</a>
+            </li>
+            <li class="breadcrumb-item active">Sản phẩm</li>
+        </ol>
+    </nav>
+
+    <!-- HERO -->
+    <header class="catalog-hero mb-3">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3">
+            <div>
+                <h1 class="catalog-hero__title h3 fw-bold mb-1 text-dark">
+                    Cửa hàng NDQ Market
+                </h1>
+                <p class="mb-0" style="color:#212529; font-size:1rem;">
+                    Mua sắm đa dạng sản phẩm — từ thực phẩm, gia dụng đến công nghệ và thời trang.
+                </p>
+            </div>
+            <div class="catalog-hero__count fw-semibold" style="color:#212529; font-size:0.95rem;">
+                Tìm thấy <strong>@Model.RowCount</strong> sản phẩm
+            </div>
+        </div>
+    </header>
+
+    <!-- FILTER -->
+    <form asp-controller="Product" asp-action="Index" method="get" class="catalog-filter-form mb-4">
+        <input type="hidden" name="page" value="1" />
+
+        <button class="btn btn-outline-primary w-100 d-lg-none mb-2"
+                type="button"
+                data-bs-toggle="collapse"
+                data-bs-target="#catalogFilterCollapse">
+            <i class="bi bi-sliders me-2"></i>Bộ lọc & tìm kiếm
+        </button>
+
+        <div class="collapse d-lg-block" id="catalogFilterCollapse">
+            <div class="card border-0 shadow-sm">
+                <div class="card-body p-3 p-lg-4">
+                    <div class="row g-3 align-items-end">
+
+                        <!-- CATEGORY -->
+                        <div class="col-12 col-md-6 col-xl-4">
+                            <label class="form-label small fw-bold mb-1">Danh mục</label>
+                            <select name="categoryId" class="form-select form-select-sm">
+                                <option value="0">Tất cả danh mục</option>
+                                @foreach (var c in categories)
+                                {
+                                    <option value="@c.CategoryID"
+                                            selected="@(input?.CategoryID == c.CategoryID)">
+                                        @c.CategoryName
+                                    </option>
+                                }
+                            </select>
+                        </div>
+
+                        <!-- SEARCH -->
+                        <div class="col-12 col-md-6 col-xl-4">
+                            <label class="form-label small fw-bold mb-1">Từ khóa</label>
+                            <input type="text"
+                                   name="search"
+                                   class="form-control form-control-sm"
+                                   placeholder="Nhập tên sản phẩm (vd: mì gói, điện thoại...)"
+                                   value="@input?.SearchValue" />
+                        </div>
+
+                        <!-- PRICE -->
+                        <div class="col-6 col-sm-4 col-xl-2">
+                            <label class="form-label small fw-bold mb-1">Giá từ</label>
+                            <input type="number" name="minPrice"
+                                   class="form-control form-control-sm"
+                                   value="@input?.MinPrice" />
+                        </div>
+
+                        <div class="col-6 col-sm-4 col-xl-2">
+                            <label class="form-label small fw-bold mb-1">Đến</label>
+                            <input type="number" name="maxPrice"
+                                   class="form-control form-control-sm"
+                                   value="@input?.MaxPrice" />
+                        </div>
+
+                        <!-- BUTTON -->
+                        <div class="col-12 col-sm-4 col-xl-auto d-flex gap-2">
+                            <button type="submit" class="btn btn-primary btn-sm px-4">
+                                <i class="bi bi-search me-1"></i>Áp dụng
+                            </button>
+                            <a asp-action="Index" class="btn btn-outline-secondary btn-sm">
+                                Xóa lọc
+                            </a>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </form>
+
+    <!-- LIST -->
+    @if (Model.DataItems.Any())
+    {
+        <div class="row g-3 catalog-grid">
+            @foreach (var p in Model.DataItems)
+            {
+                <div class="col-6 col-md-4 col-lg-3">
+                    <div class="product-card h-100">
+
+                        <a asp-action="Detail" asp-route-id="@p.ProductID">
+                            <div class="card-img-wrap">
+                                <img src="@(string.IsNullOrEmpty(p.Photo)? "/images/products/noproduct.png": "/images/products/" + p.Photo)"
+                             alt="@p.ProductName" />
+                    </div>
+                </a>
+
+                        <div class="card-body">
+                            <a class="product-name"
+                               asp-action="Detail"
+                               asp-route-id="@p.ProductID">
+                                @p.ProductName
+                            </a>
+
+                            <div class="product-price">
+                                @p.Price.ToString("N0") đ
+                            </div>
+
+                            <!-- FORM ADD TO CART GIỮ RETURN URL -->
+                            <form asp-controller="Cart" asp-action="AddToCart" method="post">
+                                <input type="hidden" name="productId" value="@p.ProductID" />
+                                <input type="hidden" name="returnUrl" value="@returnUrl" />  <!-- 🔥 thêm returnUrl -->
+                                <button type="submit" class="btn btn-add-cart w-100">
+                                    <i class="bi bi-cart-plus me-1"></i>Thêm vào giỏ
+                                </button>
+                            </form>
+                        </div>
+
+                    </div>
+                </div>
+                }
+        </div>
+
+        <!-- PAGINATION -->
+        @if (Model.PageCount > 1)
+        {
+            <nav class="mt-4">
+                <ul class="pagination justify-content-center flex-wrap">
+
+                    <!-- PREV -->
+                    <li class="page-item @(Model.Page <= 1 ? "disabled" : "")">
+                        <a class="page-link"
+                           asp-action="Index"
+                           asp-route-page="@(Model.Page - 1)"
+                           asp-route-search="@input?.SearchValue"
+                           asp-route-categoryId="@input?.CategoryID"
+                           asp-route-minPrice="@input?.MinPrice"
+                           asp-route-maxPrice="@input?.MaxPrice">
+                            <i class="bi bi-chevron-left"></i>
+                        </a>
+                    </li>
+
+                    <!-- NUMBER -->
+                    @foreach (var p in Model.GetDisplayPages())
+                    {
+                        if (p.IsEllipsis)
+                        {
+                            <li class="page-item disabled">
+                                <span class="page-link">…</span>
+                            </li>
+                        }
+                        else
+                        {
+                            <li class="page-item @(p.IsCurrent ? "active" : "")">
+                                <a class="page-link"
+                                   asp-action="Index"
+                                   asp-route-page="@p.Page"
+                                   asp-route-search="@input?.SearchValue"
+                                   asp-route-categoryId="@input?.CategoryID"
+                                   asp-route-minPrice="@input?.MinPrice"
+                                   asp-route-maxPrice="@input?.MaxPrice">
+                                    @p.Page
+                                </a>
+                            </li>
+                        }
+                    }
+
+                    <!-- NEXT -->
+                    <li class="page-item @(Model.Page >= Model.PageCount ? "disabled" : "")">
+                        <a class="page-link"
+                           asp-action="Index"
+                           asp-route-page="@(Model.Page + 1)"
+                           asp-route-search="@input?.SearchValue"
+                           asp-route-categoryId="@input?.CategoryID"
+                           asp-route-minPrice="@input?.MinPrice"
+                           asp-route-maxPrice="@input?.MaxPrice">
+                            <i class="bi bi-chevron-right"></i>
+                        </a>
+                    </li>
+
+                </ul>
+            </nav>
+        }
+    }
+    else
+    {
+        <div class="text-center py-5">
+            <i class="bi bi-search fs-1 text-muted mb-2"></i>
+            <p class="text-muted mb-3">
+                Không tìm thấy sản phẩm phù hợp.
+            </p>
+            <a asp-action="Index" class="btn btn-primary btn-sm">
+                Xóa bộ lọc
+            </a>
+        </div>
+    }
+</div>

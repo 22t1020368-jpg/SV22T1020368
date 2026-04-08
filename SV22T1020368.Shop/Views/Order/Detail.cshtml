@@ -1,0 +1,299 @@
+@model OrderViewInfo
+@{
+    ViewData["Title"] = $"Đơn hàng #{Model.OrderID}";
+    var details = ViewBag.Details as List<OrderDetailViewInfo> ?? new List<OrderDetailViewInfo>();
+    decimal total = details.Sum(d => d.TotalPrice);
+}
+
+@functions {
+    string GetStatusColor(OrderStatusEnum status)
+    {
+        return status switch
+        {
+            OrderStatusEnum.New => "bg-info text-white",
+            OrderStatusEnum.Accepted => "bg-primary text-white",
+            OrderStatusEnum.Shipping => "bg-warning text-dark",
+            OrderStatusEnum.Completed => "bg-success text-white",
+            OrderStatusEnum.Rejected => "bg-danger text-white",
+            OrderStatusEnum.Cancelled => "bg-secondary text-white",
+            _ => "bg-light text-dark"
+        };
+    }
+}
+
+<style>
+    /* Tổng thể */
+    .order-container {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background-color: #f8f9fa;
+        border-radius: 15px;
+    }
+
+    .card-custom {
+        border: none;
+        border-radius: 12px;
+        box-shadow: 0 0.125rem 0.25rem rgba(0, 0, 0, 0.075);
+        transition: all 0.3s ease;
+    }
+
+    /* Stepper Hiện đại */
+    .order-tracking {
+        display: flex;
+        justify-content: space-between;
+        position: relative;
+        width: 100%;
+        padding: 20px 0;
+    }
+
+    .step {
+        text-align: center;
+        position: relative;
+        flex: 1;
+        z-index: 2;
+    }
+
+        .step .icon {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            background: #e9ecef;
+            color: #adb5bd;
+            margin-bottom: 10px;
+            border: 3px solid #fff;
+            transition: 0.3s;
+        }
+
+        .step.active .icon {
+            background: #0d6efd;
+            color: #fff;
+            box-shadow: 0 0 0 3px rgba(13, 110, 253, 0.2);
+        }
+
+        .step.danger.active .icon {
+            background: #dc3545;
+        }
+
+        .step .text {
+            display: block;
+            font-size: 0.8rem;
+            font-weight: 600;
+            color: #6c757d;
+        }
+
+        .step.active .text {
+            color: #212529;
+        }
+
+        /* Đường kẻ nối các bước */
+        .step:not(:last-child)::after {
+            content: "";
+            position: absolute;
+            top: 17px;
+            left: 50%;
+            width: 100%;
+            height: 3px;
+            background: #e9ecef;
+            z-index: -1;
+        }
+
+        .step.active:not(:last-child)::after {
+            background: #0d6efd;
+        }
+
+    /* Bảng sản phẩm */
+    .product-img {
+        width: 60px;
+        height: 60px;
+        object-fit: cover;
+        border-radius: 8px;
+        border: 1px solid #eee;
+    }
+
+    .table-order thead {
+        background-color: #f8f9fa;
+        border-top: 1px solid #eee;
+    }
+
+    .table-order th {
+        font-weight: 600;
+        font-size: 0.85rem;
+        color: #6c757d;
+        padding: 15px;
+    }
+
+    .table-order td {
+        padding: 15px;
+        vertical-align: middle;
+    }
+
+    .border-dashed {
+        border-bottom: 1px dashed #dee2e6 !important;
+    }
+
+    /* Thông tin thanh toán */
+    .summary-box {
+        background-color: #f8f9fa;
+        border-radius: 10px;
+        padding: 20px;
+    }
+
+    .text-price {
+        color: #dc3545;
+        font-weight: 700;
+    }
+</style>
+
+<div class="container py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <nav aria-label="breadcrumb">
+                <ol class="breadcrumb mb-1">
+                    <li class="breadcrumb-item"><a asp-controller="Home" asp-action="Index" class="text-decoration-none text-muted small">Trang chủ</a></li>
+                    <li class="breadcrumb-item active small" aria-current="page">Chi tiết đơn hàng</li>
+                </ol>
+            </nav>
+            <h2 class="fw-bold mb-0">Đơn hàng #@Model.OrderID</h2>
+        </div>
+        <a asp-action="History" class="btn btn-outline-secondary btn-sm rounded-pill px-3">
+            <i class="bi bi-arrow-left"></i> Quay lại
+        </a>
+    </div>
+
+    <div class="card card-custom mb-4">
+        <div class="card-body p-4">
+            <div class="row align-items-center">
+                <div class="col-md-6">
+                    <p class="text-muted mb-1">Ngày đặt hàng: <span class="text-dark fw-medium">@Model.OrderTime.ToString("dd/MM/yyyy HH:mm")</span></p>
+                    <span class="badge rounded-pill px-3 py-2 @GetStatusColor(Model.Status)">
+                        @Model.Status.GetDescription()
+                    </span>
+                </div>
+                <div class="col-md-6 mt-3 mt-md-0">
+                    <div class="order-tracking">
+                        @{
+                            var s = Model.Status;
+                            bool isFail = s == OrderStatusEnum.Cancelled || s == OrderStatusEnum.Rejected;
+                        }
+                        @if (isFail)
+                        {
+                            <div class="step active"> <span class="icon"><i class="bi bi-receipt"></i></span> <span class="text">Đã đặt</span> </div>
+                            <div class="step active danger"> <span class="icon"><i class="bi bi-x-lg"></i></span> <span class="text">@s.GetDescription()</span> </div>
+                        }
+                        else
+                        {
+                            <div class="step active"> <span class="icon"><i class="bi bi-receipt"></i></span> <span class="text">Đã đặt</span> </div>
+                            <div class="step @(s >= OrderStatusEnum.Accepted ? "active" : "")"> <span class="icon"><i class="bi bi-check-lg"></i></span> <span class="text">Duyệt</span> </div>
+                            <div class="step @(s >= OrderStatusEnum.Shipping ? "active" : "")"> <span class="icon"><i class="bi bi-truck"></i></span> <span class="text">Giao hàng</span> </div>
+                            <div class="step @(s == OrderStatusEnum.Completed ? "active" : "")"> <span class="icon"><i class="bi bi-box-seam"></i></span> <span class="text">Hoàn tất</span> </div>
+                        }
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="row g-4">
+        <div class="col-lg-8">
+            <div class="card card-custom h-100">
+                <div class="card-body p-0">
+                    <div class="p-4"><h5 class="fw-bold mb-0"><i class="bi bi-cart3 me-2 text-primary"></i>Sản phẩm</h5></div>
+                    <div class="table-responsive">
+                        <table class="table table-order mb-0">
+                            <thead>
+                                <tr>
+                                    <th>SẢN PHẨM</th>
+                                    <th class="text-center">SL</th>
+                                    <th class="text-end">ĐƠN GIÁ</th>
+                                    <th class="text-end">TỔNG</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                @foreach (var d in details)
+                                {
+                                    <tr class="border-dashed">
+                                        <td>
+                                            <div class="d-flex align-items-center">
+                                                <img src="@(string.IsNullOrEmpty(d.Photo) ? "/images/products/noproduct.png" : "/images/products/" + d.Photo)" class="product-img me-3">
+                                                <div>
+                                                    <div class="fw-bold text-dark small">@d.ProductName</div>
+                                                    <span class="text-muted small">ĐVT: @d.Unit</span>
+                                                </div>
+                                            </div>
+                                        </td>
+                                        <td class="text-center fw-medium">@d.Quantity</td>
+                                        <td class="text-end text-muted small">@d.SalePrice.ToString("N0") đ</td>
+                                        <td class="text-end fw-bold text-dark">@d.TotalPrice.ToString("N0") đ</td>
+                                    </tr>
+                                }
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="p-4">
+                        <div class="summary-box">
+                            <div class="d-flex justify-content-between align-items-center">
+                                <span class="fw-bold h5 mb-0">Tổng cộng thanh toán:</span>
+                                <span class="h4 mb-0 text-price">@total.ToString("N0") đ</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-4">
+            <div class="card card-custom h-100">
+                <div class="card-body p-4">
+                    <h5 class="fw-bold mb-4 border-bottom pb-2">Thông tin nhận hàng</h5>
+
+                    <div class="mb-4">
+                        <label class="text-muted small fw-bold text-uppercase d-block mb-1">Địa chỉ giao hàng</label>
+                        <p class="mb-0"><i class="bi bi-geo-alt text-primary me-1"></i> @Model.DeliveryAddress</p>
+                        <p class="text-muted">@Model.DeliveryProvince</p>
+                    </div>
+
+                    @if (!string.IsNullOrEmpty(Model.ShipperName))
+                    {
+                        <div class="mb-4">
+                            <label class="text-muted small fw-bold text-uppercase d-block mb-1">Người giao hàng</label>
+                            <p class="mb-0 fw-medium">@Model.ShipperName</p>
+                            <p class="text-primary small fw-bold mb-0">@Model.ShipperPhone</p>
+                        </div>
+                    }
+
+                    <div class="bg-light p-3 rounded">
+                        <label class="text-muted small fw-bold text-uppercase d-block mb-2">Lịch sử xử lý</label>
+                        <ul class="list-unstyled small mb-0">
+                            <li class="d-flex justify-content-between mb-2">
+                                <span>Đặt đơn:</span> <span class="fw-medium">@Model.OrderTime.ToString("dd/MM/yyyy HH:mm")</span>
+                            </li>
+                            @if (Model.AcceptTime.HasValue)
+                            {
+                                <li class="d-flex justify-content-between mb-2">
+                                    <span>Đã duyệt:</span> <span class="fw-medium">@Model.AcceptTime.Value.ToString("dd/MM/yyyy HH:mm")</span>
+                                </li>
+                            }
+                            @if (Model.FinishedTime.HasValue)
+                            {
+                                <li class="d-flex justify-content-between">
+                                    <span>Hoàn tất:</span> <span class="fw-medium">@Model.FinishedTime.Value.ToString("dd/MM/yyyy HH:mm")</span>
+                                </li>
+                            }
+                        </ul>
+                    </div>
+
+                    @if (Model.Status == OrderStatusEnum.New || Model.Status == OrderStatusEnum.Accepted)
+                    {
+                        <form asp-action="Cancel" asp-route-id="@Model.OrderID" method="post" class="mt-4">
+                            <button type="submit" class="btn btn-outline-danger w-100 rounded-pill py-2" onclick="return confirm('Hủy đơn hàng này?')">
+                                <i class="bi bi-trash me-1"></i> Hủy đơn hàng
+                            </button>
+                        </form>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,290 @@
+@{
+    ViewData["Title"] = "Trang chủ";
+    var products = ViewBag.FeaturedProducts as List<Product> ?? new List<Product>();
+    var categories = ViewBag.Categories as List<Category> ?? new List<Category>();
+    string[] icons = { "bi-lamp", "bi-door-open", "bi-grid-3x3-gap", "bi-house-heart", "bi-book", "bi-star", "bi-brush", "bi-shop", "bi-palette", "bi-award" };
+}
+
+<section class="home-hero-ndq mb-0">
+    <div class="home-hero-ndq__mesh" aria-hidden="true"></div>
+    <div class="container home-hero-ndq__inner">
+        <div class="row align-items-center g-4 g-lg-5">
+            <div class="col-lg-6 order-2 order-lg-1">
+                <span class="home-hero-ndq__badge"><i class="bi bi-stars"></i> Ưu đãi mỗi ngày</span>
+                <h1 class="home-hero-ndq__title">
+                    <span class="home-hero-ndq__title-line">Mua sắm tiện lợi</span>
+                    <span class="home-hero-ndq__title-line home-hero-ndq__title-line--2">
+                        <span class="home-hero-ndq__accent">Siêu thị NDQ Market</span>
+                    </span>
+                </h1>
+                <p class="home-hero-ndq__lead">
+                    Đầy đủ mặt hàng từ thực phẩm, đồ gia dụng đến công nghệ — giá tốt mỗi ngày, giao hàng nhanh chóng.
+                </p>
+                <div class="home-hero-ndq__actions d-flex flex-wrap gap-2">
+                    <a asp-controller="Product" asp-action="Index" class="btn btn-primary btn-lg px-4">
+                        <i class="bi bi-cart me-2"></i>Mua ngay
+                    </a>
+                    <a asp-controller="Home" asp-action="Contact" class="btn btn-outline-primary btn-lg px-4">
+                        <i class="bi bi-headset me-2"></i>Hỗ trợ khách hàng
+                    </a>
+                </div>
+            </div>
+            <div class="col-lg-6 order-1 order-lg-2">
+                <div class="home-hero-ndq__showcase reveal">
+                    <div class="home-hero-ndq__showcase-inner">
+                        <i class="bi bi-shop" aria-hidden="true"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>      
+
+<section class="home-section home-section--usp py-4 py-lg-5">
+    <div class="container">
+        <div class="row g-3 g-md-4">
+            <div class="col-md-4">
+                <div class="home-usp-card reveal">
+                    <div class="home-usp-card__icon"><i class="bi bi-truck"></i></div>
+                    <h3>Giao hàng nhanh</h3>
+                    <p>Giao tận nơi toàn quốc — nhanh chóng, đóng gói cẩn thận.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="home-usp-card reveal reveal--delay-1">
+                    <div class="home-usp-card__icon"><i class="bi bi-tags"></i></div>
+                    <h3>Giá tốt mỗi ngày</h3>
+                    <p>Ưu đãi liên tục — tiết kiệm hơn khi mua sắm tại NĐQ Market.</p>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="home-usp-card reveal reveal--delay-2">
+                    <div class="home-usp-card__icon"><i class="bi bi-shield-check"></i></div>
+                    <h3>Hàng chính hãng</h3>
+                    <p>Cam kết nguồn gốc rõ ràng — đổi trả dễ dàng theo chính sách.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+
+<section class="home-section home-section--cream py-5">
+    <div class="container">
+        <h2 class="section-title">Tại sao chọn NĐQ Market </h2>
+        <p class="text-muted mb-4" style="max-width: 640px;">Chúng tôi đồng hành từ giai đoạn chọn món đến khi không gian hoàn thiện — rõ ràng, tôn trọng thời gian của bạn.</p>
+        <div class="row g-4 home-why-grid">
+            <div class="col-md-6 col-lg-3">
+                <div class="home-why-item reveal">
+                    <div class="home-why-item__icon"><i class="bi bi-people"></i></div>
+                    <h3 class="h6 fw-bold">Đội ngũ am hiểu</h3>
+                    <p class="small text-muted mb-0">Tư vấn kích thước, vật liệu và phong cách phù hợp ngân sách.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="home-why-item reveal reveal--delay-1">
+                    <div class="home-why-item__icon"><i class="bi bi-box-seam"></i></div>
+                    <h3 class="h6 fw-bold">Kiểm tra trước giao</h3>
+                    <p class="small text-muted mb-0">Rà soát đơn và lịch giao — thông báo minh bạch.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="home-why-item reveal reveal--delay-2">
+                    <div class="home-why-item__icon"><i class="bi bi-recycle"></i></div>
+                    <h3 class="h6 fw-bold">Đổi trả linh hoạt</h3>
+                    <p class="small text-muted mb-0">Hỗ trợ theo chính sách từng mặt hàng, hướng dẫn rõ ràng.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="home-why-item reveal reveal--delay-3">
+                    <div class="home-why-item__icon"><i class="bi bi-geo-alt"></i></div>
+                    <h3 class="h6 fw-bold">Phục vụ toàn quốc</h3>
+                    <p class="small text-muted mb-0">Kết nối vận chuyển — bạn theo dõi tiến độ dễ dàng.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="container py-4">
+    @if (categories.Any())
+    {
+        <section class="home-section home-section--categories mb-5 pt-2">
+            <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-3">
+                <div>
+                    <h2 class="section-title mb-1">Danh mục nổi bật</h2>
+                    <p class="text-muted small mb-0">Sáu nhóm nổi bật — vào cửa hàng để xem đầy đủ danh mục.</p>
+                </div>
+                <a asp-controller="Product" asp-action="Index" class="btn btn-outline-primary btn-sm rounded-pill">
+                    Cửa hàng <i class="bi bi-arrow-right ms-1"></i>
+                </a>
+            </div>
+            <div class="home-category-grid row g-3 g-md-4 reveal-stagger">
+                @for (int i = 0; i < categories.Count && i < 6; i++)
+                {
+                    var cat = categories[i];
+                    <div class="col-6 col-sm-4 col-md-3 col-xl-2">
+                        <a class="category-card category-card--home d-flex flex-column align-items-center justify-content-center h-100 reveal text-decoration-none" asp-controller="Product" asp-action="Index" asp-route-categoryId="@cat.CategoryID">
+                            <span class="category-card--home__icon-wrap">
+                                <i class="bi @icons[i % icons.Length]" aria-hidden="true"></i>
+                            </span>
+                            <h6 class="category-card--home__title mb-0">@cat.CategoryName</h6>
+                        </a>
+                    </div>
+                }
+            </div>
+        </section>
+    }
+
+    <section class="home-section mb-5">
+        <h2 class="section-title">Gợi ý mua sắm</h2>
+        <p class="text-muted mb-4" style="max-width: 560px;">
+            Khám phá các nhóm sản phẩm phổ biến — lựa chọn phù hợp với nhu cầu của bạn.
+        </p>
+        <div class="row g-3 g-lg-4">
+            <div class="col-md-4">
+                <a asp-controller="Product" asp-action="Index" asp-route-search="điện thoại" class="home-inspire-card home-inspire-card--a reveal d-flex flex-column justify-content-end">
+                    <span class="home-inspire-card__label">Công nghệ</span>
+                    <h3>Thiết bị điện tử</h3>
+                    <p>Điện thoại, laptop, phụ kiện công nghệ.</p>
+                </a>
+            </div>
+            <div class="col-md-4">
+                <a asp-controller="Product" asp-action="Index" asp-route-search="thời trang" class="home-inspire-card home-inspire-card--b reveal reveal--delay-1 d-flex flex-column justify-content-end">
+                    <span class="home-inspire-card__label">Xu hướng</span>
+                    <h3>Thời trang</h3>
+                    <p>Quần áo, giày dép, phụ kiện mới nhất.</p>
+                </a>
+            </div>
+            <div class="col-md-4">
+                <a asp-controller="Product" asp-action="Index" asp-route-search="gia dụng" class="home-inspire-card home-inspire-card--c reveal reveal--delay-2 d-flex flex-column justify-content-end">
+                    <span class="home-inspire-card__label">Tiện ích</span>
+                    <h3>Đồ gia dụng</h3>
+                    <p>Thiết bị nhà bếp, đồ dùng gia đình.</p>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <section class="home-section mb-5">
+        <div class="row g-3 reveal-stagger">
+            <div class="col-lg-6">
+                <div class="reveal h-100">
+                    <a asp-controller="Product" asp-action="Index" class="home-mid-banner home-mid-banner--run d-block text-decoration-none h-100">
+                        <div class="home-mid-banner__content">
+                            <span class="small text-uppercase opacity-75">Khuyến mãi</span>
+                            <h3 class="fw-bold mb-2 mt-1">Siêu sale mỗi ngày</h3>
+                            <p class="mb-3 small">Hàng ngàn sản phẩm giảm giá hấp dẫn</p>
+                            <span class="btn btn-sm fw-semibold rounded-pill">
+                                Khám phá <i class="bi bi-arrow-right ms-1"></i>
+                            </span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+
+            <div class="col-lg-6">
+                <div class="reveal h-100">
+                    <a asp-controller="Account" asp-action="Register" class="home-mid-banner home-mid-banner--court d-block text-decoration-none h-100">
+                        <div class="home-mid-banner__content">
+                            <span class="small text-uppercase">Thành viên</span>
+                            <h3 class="fw-bold mb-2 mt-1">Ưu đãi cho khách mới</h3>
+                            <p class="mb-3 small">
+                                Đăng ký để nhận mã giảm giá và thông tin khuyến mãi mới nhất
+                            </p>
+                            <span class="btn btn-sm fw-semibold rounded-pill">
+                                Đăng ký miễn phí <i class="bi bi-arrow-right ms-1"></i>
+                            </span>
+                        </div>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="home-section mb-5">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-3">
+            <div>
+                <h2 class="section-title mb-1">Được xem nhiều nhất</h2>
+                <p class="text-muted small mb-0">Món đồ được khách quan tâm gần đây — cập nhật theo dữ liệu cửa hàng.</p>
+            </div>
+            <a asp-controller="Product" asp-action="Index" class="btn btn-outline-primary btn-sm">Xem tất cả <i class="bi bi-arrow-right"></i></a>
+        </div>
+        @if (products.Any())
+        {
+            <div class="row g-3 reveal-stagger">
+                @foreach (var p in products)
+                {
+                    <div class="col-6 col-md-4 col-lg-3">
+                        <div class="product-card reveal h-100">
+                            <a asp-controller="Product" asp-action="Detail" asp-route-id="@p.ProductID">
+                                <div class="card-img-wrap">
+                                    <img src="@(string.IsNullOrEmpty(p.Photo) ? "/images/products/noproduct.png" : "/images/products/" + p.Photo)"
+                                         alt="@p.ProductName" />
+                                </div>
+                            </a>
+                            <div class="card-body">
+                                <a class="product-name" asp-controller="Product" asp-action="Detail" asp-route-id="@p.ProductID">@p.ProductName</a>
+                                <div class="product-price">@p.Price.ToString("N0") đ</div>
+                                <form asp-controller="Cart" asp-action="AddToCart" method="post">
+                                    <input type="hidden" name="productId" value="@p.ProductID" />
+                                    <button type="submit" class="btn btn-add-cart w-100">
+                                        <i class="bi bi-cart-plus me-1"></i>Thêm vào giỏ
+                                    </button>
+                                </form>
+                            </div>
+                        </div>
+                    </div>
+                }
+            </div>
+        }
+        else
+        {
+            <div class="text-center py-5 px-3 rounded-4 border border-dashed" style="border-color: var(--border) !important; background: var(--surface);">
+                <i class="bi bi-inboxes fs-1 text-muted mb-2 d-block"></i>
+                <p class="text-muted mb-3 mb-md-0">Chưa có sản phẩm nổi bật. Khám phá danh mục hoặc quay lại sau nhé.</p>
+                <a asp-controller="Product" asp-action="Index" class="btn btn-primary mt-3">Đến cửa hàng</a>
+            </div>
+        }
+    </section>
+
+    <section class="home-section home-section--cream py-5 rounded-4 mb-4 px-3 px-md-4">
+        <div class="container-fluid px-0">
+            <h2 class="section-title">Quy trình 3 bước</h2>
+            <p class="text-muted mb-4">Từ đặt hàng đến sử dụng — chúng tôi đồng hành minh bạch.</p>
+            <div class="home-steps">
+                <div class="home-step reveal">
+                    <span class="home-step__num">1</span>
+                    <div>
+                        <h4>Đặt hàng</h4>
+                        <p>Chọn sản phẩm, xác nhận địa chỉ &amp; thời gian giao.</p>
+                    </div>
+                </div>
+                <div class="home-step reveal reveal--delay-1">
+                    <span class="home-step__num">2</span>
+                    <div>
+                        <h4>Giao &amp; lắp</h4>
+                        <p>Đội giao kiểm tra, lắp đặt gọn gàng, dọn vệ sinh cơ bản.</p>
+                    </div>
+                </div>
+                <div class="home-step reveal reveal--delay-2">
+                    <span class="home-step__num">3</span>
+                    <div>
+                        <h4>Hỗ trợ sau mua</h4>
+                        <p>Tư vấn bảo trì, xử lý thắc mắc theo chính sách cửa hàng.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="home-section home-bottom-cta text-center rounded-4 overflow-hidden mb-2 reveal">
+        <div class="home-bottom-cta__inner py-5 px-3">
+            <h3 class="fw-bold mb-2">Cùng NĐQ Market mua sắm thả </h3>
+            <p class="mb-4 text-muted-cta mx-auto" style="max-width:520px;">Thanh toán linh hoạt — Giao &amp; lắp đặt — Hỗ trợ sau mua</p>
+            <a asp-controller="Product" asp-action="Index" class="btn btn-primary btn-lg fw-semibold px-5">
+                <i class="bi bi-grid-3x3-gap me-2"></i>Vào cửa hàng
+            </a>
+        </div>
+    </section>
+</div>

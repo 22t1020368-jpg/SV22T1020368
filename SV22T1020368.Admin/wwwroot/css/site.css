@@ -1,0 +1,241 @@
+#scrollToTop {
+    position: fixed;
+    bottom: 10px;
+    right: 10px;
+    width: 40px;
+    height: 40px;
+    border: none;
+    background-color: #64646444;
+    color: white;
+    font-size: 20px;
+    cursor: pointer;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+    transition: opacity 0.3s, transform 0.3s;
+    z-index: 9999;
+}
+
+    #scrollToTop:hover {
+        background-color: #0056b3;
+        transform: translateY(-3px);
+    }
+
+/* Pagination */
+.pagination {
+    gap: 3px;
+}
+.page-item .page-link {
+    border-radius: 6px;
+    min-width: 34px;
+    text-align: center;
+    font-weight: 500;
+    padding: 4px 10px;
+    border: 1px solid #dee2e6;
+    color: #495057;
+    transition: all 0.15s ease-in-out;
+}
+.page-item .page-link:hover {
+    background-color: #e9ecef;
+    border-color: #adb5bd;
+    color: #212529;
+}
+.page-item.active .page-link {
+    background-color: #0d6efd;
+    border-color: #0d6efd;
+    color: #fff;
+    box-shadow: 0 2px 4px rgba(13, 110, 253, 0.3);
+}
+.page-item.disabled .page-link {
+    background-color: #f8f9fa;
+    border-color: #dee2e6;
+    color: #adb5bd;
+}
+
+/* ── Đăng nhập Admin — NĐQ Home, tone ấm nội thất ── */
+.login-page.login-page--ndq {
+    display: block !important;
+    align-items: stretch !important;
+    justify-content: flex-start !important;
+    padding: 0 !important;
+}
+
+.login-page--ndq {
+    min-height: 100vh;
+    margin: 0;
+    font-family: "DM Sans", system-ui, -apple-system, sans-serif;
+    background: #2c2419 !important;
+    position: relative;
+    overflow-x: hidden;
+}
+
+.login-page__mesh {
+    position: fixed;
+    inset: 0;
+    background:
+        radial-gradient(ellipse 120% 80% at 15% -15%, rgba(196, 165, 116, 0.22) 0%, transparent 52%),
+        radial-gradient(ellipse 90% 55% at 100% 40%, rgba(92, 109, 78, 0.2) 0%, transparent 48%),
+        linear-gradient(180deg, #2c2419 0%, #3d3429 50%, #2c2419 100%);
+    z-index: 0;
+}
+
+.login-page__glow {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(80px);
+    opacity: 0.38;
+    pointer-events: none;
+    z-index: 0;
+}
+.login-page__glow--1 {
+    width: 300px;
+    height: 300px;
+    top: 8%;
+    right: 6%;
+    background: #8b7355;
+}
+.login-page__glow--2 {
+    width: 220px;
+    height: 220px;
+    bottom: 12%;
+    left: 8%;
+    background: #5c6d4e;
+}
+
+.login-ndq-shell {
+    position: relative;
+    z-index: 1;
+    min-height: 100vh;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: stretch;
+}
+
+.login-ndq-hero {
+    flex: 1 1 42%;
+    min-height: 100vh;
+    padding: 3rem;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(145deg, rgba(44, 36, 25, 0.55) 0%, rgba(92, 109, 78, 0.2) 100%);
+    border-right: 1px solid rgba(212, 203, 192, 0.12);
+}
+
+.login-ndq-hero__content {
+    max-width: 380px;
+}
+
+.login-ndq-hero__eyebrow {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #c4a574;
+    margin-bottom: 0.75rem;
+}
+
+.login-ndq-hero__title {
+    font-family: "Cormorant Garamond", Georgia, serif;
+    font-size: clamp(2.75rem, 6vw, 4rem);
+    line-height: 1;
+    color: #faf8f5;
+    letter-spacing: 0.02em;
+    margin-bottom: 1rem;
+}
+
+.login-ndq-hero__lead {
+    color: #b8aea2;
+    font-size: 1.05rem;
+    line-height: 1.55;
+    margin-bottom: 1.5rem;
+}
+
+.login-ndq-hero__bullets {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    color: #d4cbc0;
+    font-size: 0.95rem;
+}
+.login-ndq-hero__bullets li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    margin-bottom: 0.5rem;
+}
+.login-ndq-hero__bullets i {
+    color: #c4a574;
+}
+
+.login-ndq-panel {
+    flex: 1 1 58%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 2rem 1.25rem 2.5rem;
+    min-height: 100vh;
+}
+
+.login-ndq-card {
+    width: 100%;
+    max-width: 440px;
+    border-radius: 20px !important;
+    background: rgba(255, 251, 248, 0.98) !important;
+    box-shadow:
+        0 4px 6px -1px rgba(44, 36, 25, 0.08),
+        0 24px 48px -12px rgba(44, 36, 25, 0.22) !important;
+    border: 1px solid rgba(212, 203, 192, 0.85) !important;
+}
+
+.login-ndq-brand__logo {
+    height: 44px;
+    width: auto;
+    max-width: 100%;
+}
+
+.login-ndq-input-icon {
+    background: #f5f0e8 !important;
+    border-color: #d4cbc0 !important;
+    color: #5c6d4e !important;
+    border-radius: 12px 0 0 12px !important;
+}
+
+.login-ndq-input {
+    border-color: #d4cbc0 !important;
+    border-radius: 0 12px 12px 0 !important;
+    font-size: 1rem;
+}
+
+.login-ndq-input:focus {
+    border-color: #5c6d4e !important;
+    box-shadow: 0 0 0 3px rgba(92, 109, 78, 0.2) !important;
+}
+
+.login-ndq-submit {
+    border: none;
+    border-radius: 12px;
+    padding-top: 0.75rem;
+    padding-bottom: 0.75rem;
+    background: linear-gradient(135deg, #5c6d4e 0%, #4a5a3f 100%) !important;
+    box-shadow: 0 8px 20px -6px rgba(74, 90, 63, 0.45);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.login-ndq-submit:hover {
+    background: linear-gradient(135deg, #4a5a3f 0%, #3d3429 100%) !important;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px -8px rgba(74, 90, 63, 0.5);
+    color: #fff !important;
+}
+
+.login-ndq-footer {
+    color: rgba(184, 174, 162, 0.9);
+}
+
+@media (max-width: 991.98px) {
+    .login-ndq-panel {
+        flex: 1 1 100%;
+        min-height: auto;
+        padding-top: 3rem;
+        padding-bottom: 3rem;
+    }
+}

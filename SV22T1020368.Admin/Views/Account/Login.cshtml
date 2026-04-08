@@ -1,0 +1,85 @@
+@{
+    ViewBag.Title = "Đăng nhập";
+    Layout = null;
+}
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>NĐQ Admin — Đăng nhập</title>
+    <link rel="icon" type="image/svg+xml" href="~/images/logo-ndq-home.svg" asp-append-version="true" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=DM+Sans:ital,opsz,wght@0,9..40,400..700;1,9..40,400..700&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="~/lib/bootstrap/bootstrap-icons.min.css" />
+    <link rel="stylesheet" href="~/lib/adminlte/css/adminlte.css" />
+    <link rel="stylesheet" href="@Url.Content("~/css/site.css")" asp-append-version="true" />
+</head>
+<body class="login-page login-page--ndq">
+    <div class="login-page__mesh" aria-hidden="true"></div>
+    <div class="login-page__glow login-page__glow--1" aria-hidden="true"></div>
+    <div class="login-page__glow login-page__glow--2" aria-hidden="true"></div>
+
+    <main class="login-ndq-shell">
+        <section class="login-ndq-hero d-none d-lg-flex" aria-hidden="true">
+            <div class="login-ndq-hero__content">
+                <p class="login-ndq-hero__eyebrow">Quản trị</p>
+                <h1 class="login-ndq-hero__title">NĐQ Market</h1>
+                <p class="login-ndq-hero__lead">Trung tâm điều hành thương mại điện tử đa kênh quản lý kho hàng bách hóa, xử lý đơn hàng hỏa tốc và tối ưu trải nghiệm mua sắm.</p>
+                <ul class="login-ndq-hero__bullets">
+                    <li><i class="bi bi-shield-check"></i> Truy cập an toàn</li>
+                    <li><i class="bi bi-shield-check"></i> Quản lí kho hàng da đạng</li>
+                    <li><i class="bi bi-speedometer2"></i> Thao tác nhanh</li>
+                    <li><i class="bi bi-speedometer2"></i> Chăm sóc khách hàng tận tâm</li>
+                </ul>
+            </div>
+        </section>
+
+        <div class="login-ndq-panel">
+            <div class="login-ndq-card card border-0 shadow-lg">
+                <div class="card-body login-ndq-card__body p-4 p-sm-5">
+                    <div class="text-center mb-4">
+                        <a href="/" class="login-ndq-brand d-inline-block text-decoration-none" title="NĐQ Admin">
+                            <img src="~/images/logo-ndq-home.svg" class="login-ndq-brand__logo" width="200" height="44" alt="NĐQ Home" asp-append-version="true" />
+                        </a>
+                        <p class="login-ndq-card__subtitle text-muted small mt-3 mb-0">Đăng nhập hệ thống quản trị</p>
+                    </div>
+
+                    @if (!ViewData.ModelState.IsValid)
+                    {
+                        <div class="alert alert-danger border-0 py-2 small mb-3">
+                            @Html.ValidationSummary(true)
+                        </div>
+                    }
+
+                    <form asp-action="Login" asp-controller="Account" method="post" class="login-ndq-form">
+                        <div class="mb-3">
+                            <label class="form-label small fw-semibold text-secondary">Email</label>
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text login-ndq-input-icon"><i class="bi bi-envelope"></i></span>
+                                <input type="email" name="email" class="form-control login-ndq-input" placeholder="you@company.com" autocomplete="username" autofocus />
+                            </div>
+                        </div>
+                        <div class="mb-4">
+                            <label class="form-label small fw-semibold text-secondary">Mật khẩu</label>
+                            <div class="input-group input-group-lg">
+                                <span class="input-group-text login-ndq-input-icon"><i class="bi bi-lock-fill"></i></span>
+                                <input type="password" name="password" class="form-control login-ndq-input" placeholder="••••••••" autocomplete="current-password" />
+                            </div>
+                        </div>
+                        <div class="d-grid gap-2">
+                            <button type="submit" class="btn btn-lg login-ndq-submit text-white fw-semibold">
+                                <i class="bi bi-box-arrow-in-right me-2"></i>Đăng nhập
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <p class="login-ndq-footer text-center small mt-4 mb-0">© @DateTime.Now.Year NĐQ Home · Admin</p>
+        </div>
+    </main>
+
+    <script src="~/lib/bootstrap/bootstrap.bundle.min.js"></script>
+</body>
+</html>
